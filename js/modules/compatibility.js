@@ -14,28 +14,30 @@ var CompatibilityModule = (function () {
   ];
 
   function render(info) {
-    var html = "";
+    var parts = [];
     var i;
 
-    html += '<div class="info-row">';
-    html += '<span class="label">Tu firmware</span>';
-    html += '<span class="value ' + (info.firmware ? "ok" : "error") + '">';
-    html += (info.firmware || "No detectado") + '</span></div>';
-
-    html += '<div style="height:12px;"></div>';
+    parts.push(
+      '<div class="info-row"><span class="label">Tu firmware</span>' +
+      '<span class="value ' + (info.firmware ? "ok" : "error") + '">' +
+      (info.firmware || "No detectado") + '</span></div>' +
+      '<div style="height:12px;"></div>'
+    );
 
     for (i = 0; i < table.length; i++) {
-      html += '<div class="info-row">';
-      html += '<span class="label">' + table[i].range + '</span>';
-      html += '<span class="value">' + table[i].status + ' — ' + table[i].note + '</span>';
-      html += '</div>';
+      parts.push(
+        '<div class="info-row"><span class="label">' + table[i].range + '</span>' +
+        '<span class="value">' + table[i].status + ' — ' + table[i].note + '</span></div>'
+      );
     }
 
-    html += '<div class="info-box" style="margin-top:18px;">';
-    html += 'Esta tabla es orientativa. La compatibilidad real depende del <strong>host de exploit</strong> utilizado y de la versión de GoldHEN cargada. Este proyecto no ejecuta exploits.';
-    html += '</div>';
+    parts.push(
+      '<div class="info-box" style="margin-top:18px;">' +
+      'Esta tabla es orientativa. La compatibilidad real depende del <strong>host de exploit</strong> utilizado y de la versión de GoldHEN cargada. Este proyecto no ejecuta exploits.' +
+      '</div>'
+    );
 
-    UI.setHTML("compat-info", html);
+    UI.setHTML("compat-info", parts.join(""));
   }
 
   return {
