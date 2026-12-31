@@ -382,3 +382,23 @@ button:focus,
   .quick-actions { flex-direction: column; }
   .action-btn { width: 100%; text-align: center; }
 }
+
+/* ========== Fondo ========== */
+/* Capa fija en lugar de background-attachment: fixed, que hace lento el scroll */
+html, body { background: transparent; }
+html { background: #0a0a0a; }
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)),
+              url("../assets/bg.jpg") center center no-repeat;
+  background-size: cover;
+}
+
+.card { background: rgba(10, 10, 10, 0.78); }

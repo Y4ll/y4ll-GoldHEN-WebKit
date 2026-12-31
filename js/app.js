@@ -63,12 +63,8 @@
     UI.registerSectionRenderer("tools", function () { ToolsModule.render(info); });
     UI.registerSectionRenderer("compatibility", function () { CompatibilityModule.render(info); });
 
-    // Sección inicial: al entrar directamente se activa GoldHEN (no Inicio).
-    // Si el usuario ya había navegado antes y el navegador soporta
-    // localStorage, se respeta la última sección visitada.
-    var lastSection = Storage.available ? Storage.get("gh_last_section") : null;
-    var initialSection = (lastSection && document.getElementById("section-" + lastSection)) ? lastSection : "goldhen";
-    UI.showSection(initialSection);
+    // Sin menú, siempre se abre GoldHEN.
+    UI.showSection("goldhen");
 
     safeLog("[GoldHEN Universal v0.2] Inicializado", info);
   }
