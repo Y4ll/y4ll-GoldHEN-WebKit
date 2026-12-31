@@ -85,7 +85,8 @@ var Detector = (function () {
     info.screen = {
       width: screen.width || 0,
       height: screen.height || 0
-    };n    return info;
+    };
+    return info;
   }
 
   return {
