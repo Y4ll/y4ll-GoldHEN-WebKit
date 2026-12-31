@@ -1,0 +1,321 @@
+/* =========================================================
+   GoldHEN Universal WebKit - Estilo PS4
+   Fondo negro + Azul PlayStation + Paneles transparentes
+   Optimizado para el navegador de PS4
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== Header ========== */
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: linear-gradient(180deg, #121212 0%, #0a0a0a 100%);
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  color: #0070d1;
+  font-size: 22px;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.fw-badge {
+  background: #1a1a1a;
+  border: 1px solid #0070d1;
+  color: #4da3ff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ========== Navigation ========== */
+#nav {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px;
+  background: #0f0f0f;
+  border-bottom: 1px solid #1a1a1a;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #a0a0a0;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover,
+.nav-btn:focus {
+  color: #ffffff;
+  background: #1a1a1a;
+  border-color: #2a2a2a;
+  outline: none;
+}
+
+.nav-btn.active {
+  color: #ffffff;
+  background: #0070d1;
+  border-color: #0070d1;
+}
+
+/* ========== Content ========== */
+#content {
+  padding: 20px 16px 80px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.card {
+  background: rgba(20, 20, 20, 0.85);
+  border: 1px solid #1e3a5f;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card h1 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.card h3 {
+  font-size: 16px;
+  color: #4da3ff;
+  margin: 18px 0 8px;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* ========== Status Grid ========== */
+.status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.status-item {
+  flex: 1;
+  min-width: 140px;
+  background: #121212;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.status-item .label {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-item .value {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ========== Info Box ========== */
+.info-box {
+  background: rgba(0, 112, 209, 0.08);
+  border-left: 3px solid #0070d1;
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+  color: #c0d8f0;
+  margin-top: 16px;
+}
+
+/* ========== Info List ========== */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  color: #888;
+  font-size: 14px;
+  min-width: 120px;
+}
+
+.info-row .value {
+  color: #e0e0e0;
+  font-size: 14px;
+  text-align: right;
+  flex: 1;
+}
+
+.info-row .value.ok {
+  color: #4caf50;
+}
+
+.info-row .value.warning {
+  color: #ffb74d;
+}
+
+.info-row .value.error {
+  color: #ef5350;
+}
+
+/* ========== Modules ========== */
+.module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.module-item {
+  background: #141414;
+  border: 1px solid #252525;
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.module-item.disabled {
+  opacity: 0.6;
+}
+
+.module-name {
+  font-size: 15px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.module-desc {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ========== Docs ========== */
+.docs-content p {
+  margin-bottom: 12px;
+  color: #c0c0c0;
+  font-size: 14px;
+}
+
+.docs-content ul {
+  margin: 8px 0 16px 20px;
+  color: #b0b0b0;
+  font-size: 14px;
+}
+
+.docs-content li {
+  margin-bottom: 6px;
+}
+
+/* ========== Footer ========== */
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: #0a0a0a;
+  border-top: 1px solid #1a1a1a;
+  font-size: 12px;
+  color: #666;
+}
+
+#version {
+  color: #0070d1;
+}
+
+/* ========== Focus styles for DualShock ========== */
+button:focus,
+.nav-btn:focus {
+  outline: 2px solid #0070d1;
+  outline-offset: 2px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+
+  .status-grid {
+    flex-direction: column;
+  }
+
+  .logo-text {
+    font-size: 15px;
+  }
+}
