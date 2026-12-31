@@ -1,42 +1,94 @@
 /**
  * GoldHEN Universal WebKit - UI Controller
- * Navegación y gestión de secciones
+ * Navegación, gestión de secciones y render perezoso.
+ *
+ * Optimizado para el navegador WebKit de PS4 (sin JIT, memoria limitada):
+ * - Las secciones solo renderizan su contenido la primera vez que se
+ *   muestran, en lugar de construir todo el HTML en el arranque.
+ * - Los NodeList de navegación se cachean una sola vez.
  */
 
 var UI = (function () {
   "use strict";
 
+  var navButtons = null;
+  var sections = null;
+  var renderers = {};   // id de sección -> función de render (se ejecuta una sola vez)
+  var rendered = {};     // id de sección -> ya renderizada
+  var currentSection = "home";
+
+  function getNavButtons() {
+    if (!navButtons) {
+      navButtons = document.querySelectorAll(".nav-btn");
+    }
+    return navButtons;
+  }
+
+  function getSections() {
+    if (!sections) {
+      sections = document.querySelectorAll(".section");
+    }
+    return sections;
+  }
+
   function initNavigation() {
-    var buttons = document.querySelectorAll(".nav-btn");
+    var buttons = getNavButtons();
     var i;
 
     for (i = 0; i < buttons.length; i++) {
-      buttons[i].onclick = function () {
-        var section = this.getAttribute("data-section");
-        showSection(section);
-
-        // Actualizar botones activos
-        var all = document.querySelectorAll(".nav-btn");
-        var j;
-        for (j = 0; j < all.length; j++) {
-          all[j].className = all[j].className.replace(" active", "");
-        }
-        this.className += " active";
-      };
+      buttons[i].onclick = (function (btn) {
+        return function () {
+          showSection(btn.getAttribute("data-section"));
+        };
+      })(buttons[i]);
     }
   }
 
+  // Registra una función que renderiza el contenido de una sección.
+  // Se ejecuta diferida: solo cuando el usuario entra a esa sección por
+  // primera vez, no en el arranque de la app.
+  function registerSectionRenderer(id, fn) {
+    renderers[id] = fn;
+  }
+
   function showSection(id) {
-    var sections = document.querySelectorAll(".section");
+    if (!id) return;
+
+    var sects = getSections();
     var i;
-    for (i = 0; i < sections.length; i++) {
-      sections[i].className = sections[i].className.replace(" active", "");
+    for (i = 0; i < sects.length; i++) {
+      sects[i].className = sects[i].className.replace(" active", "");
     }
 
     var target = document.getElementById("section-" + id);
     if (target) {
       target.className += " active";
     }
+
+    // Sincronizar botones de navegación activos (nav + accesos rápidos)
+    var buttons = getNavButtons();
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].className = buttons[i].className.replace(" active", "");
+      if (buttons[i].getAttribute("data-section") === id) {
+        buttons[i].className += " active";
+      }
+    }
+
+    currentSection = id;
+
+    // Render perezoso: construir el contenido solo la primera vez
+    if (!rendered[id] && typeof renderers[id] === "function") {
+      renderers[id]();
+      rendered[id] = true;
+    }
+
+    if (Storage.available) {
+      Storage.set("gh_last_section", id);
+    }
+  }
+
+  function getCurrentSection() {
+    return currentSection;
   }
 
   function setText(id, text) {
@@ -73,7 +125,9 @@ var UI = (function () {
 
   return {
     initNavigation: initNavigation,
+    registerSectionRenderer: registerSectionRenderer,
     showSection: showSection,
+    getCurrentSection: getCurrentSection,
     setText: setText,
     setHTML: setHTML,
     setBadge: setBadge

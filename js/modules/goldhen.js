@@ -6,15 +6,15 @@ var GoldHENModule = (function () {
   "use strict";
 
   function render(info) {
-    var html = "";
+    var parts = [
+      row("Detección automática", "No disponible desde el navegador stock", "warning"),
+      row("Requisito", "GoldHEN debe cargarse previamente con un host de exploit"),
+      row("Versiones recientes", "2.4b19 / 2.4b19.3 (soporte hasta 14.05)"),
+      row("Tipo de jailbreak", "Tethered (se pierde al apagar/reiniciar)"),
+      row("Funciones típicas", "Package Installer, FTP, Cheats, Plugins, Debug Settings")
+    ];
 
-    html += row("Detección automática", "No disponible desde el navegador stock", "warning");
-    html += row("Requisito", "GoldHEN debe cargarse previamente con un host de exploit");
-    html += row("Versiones recientes", "2.4b19 / 2.4b19.3 (soporte hasta 14.05)");
-    html += row("Tipo de jailbreak", "Tethered (se pierde al apagar/reiniciar)");
-    html += row("Funciones típicas", "Package Installer, FTP, Cheats, Plugins, Debug Settings");
-
-    UI.setHTML("goldhen-info", html);
+    UI.setHTML("goldhen-info", parts.join(""));
   }
 
   function row(label, value, type) {

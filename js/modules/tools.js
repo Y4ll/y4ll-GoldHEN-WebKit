@@ -62,8 +62,8 @@ var ToolsModule = (function () {
 
   function render(info) {
     var fw = info.firmwareNum || 0;
-    var html = "";
-    var i, mod, compatible, statusClass, statusText;
+    var parts = [];
+    var i, mod, compatible, statusClass, statusText, meta;
 
     for (i = 0; i < catalog.length; i++) {
       mod = catalog[i];
@@ -80,28 +80,31 @@ var ToolsModule = (function () {
         statusText = "Próximamente";
       }
 
-      html += '<div class="module-item' + (compatible && mod.status !== "soon" ? "" : " disabled") + '">';
-      html += '<div class="module-header">';
-      html += '<span class="module-name">' + mod.name + '</span>';
-      html += '<span class="module-status ' + statusClass + '">' + statusText + '</span>';
-      html += '</div>';
-      html += '<div class="module-desc">' + mod.description + '</div>';
-      html += '<div class="module-meta">v' + mod.version;
+      meta = "v" + mod.version;
       if (mod.requiresGoldHEN) {
-        html += ' · Requiere GoldHEN';
+        meta += " · Requiere GoldHEN";
       }
       if (mod.minFw > 0 || mod.maxFw < 9999) {
-        html += ' · FW ' + formatFw(mod.minFw) + ' – ' + formatFw(mod.maxFw);
+        meta += " · FW " + formatFw(mod.minFw) + " – " + formatFw(mod.maxFw);
       }
-      html += '</div>';
-      html += '</div>';
+
+      parts.push(
+        '<div class="module-item' + (compatible && mod.status !== "soon" ? "" : " disabled") + '">' +
+        '<div class="module-header">' +
+        '<span class="module-name">' + mod.name + '</span>' +
+        '<span class="module-status ' + statusClass + '">' + statusText + '</span>' +
+        '</div>' +
+        '<div class="module-desc">' + mod.description + '</div>' +
+        '<div class="module-meta">' + meta + '</div>' +
+        '</div>'
+      );
     }
 
     if (catalog.length === 0) {
-      html = '<div class="module-item disabled"><div class="module-name">Sin módulos</div><div class="module-desc">Aún no hay herramientas registradas.</div></div>';
+      parts.push('<div class="module-item disabled"><div class="module-name">Sin módulos</div><div class="module-desc">Aún no hay herramientas registradas.</div></div>');
     }
 
-    UI.setHTML("tools-list", html);
+    UI.setHTML("tools-list", parts.join(""));
   }
 
   function formatFw(num) {
