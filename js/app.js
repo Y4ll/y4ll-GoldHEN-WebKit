@@ -52,7 +52,7 @@
       UI.setText("home-message", "Se detectó una PS4 pero no se pudo leer la versión exacta del firmware.");
     } else {
       UI.setText("home-status", "Modo desarrollo");
-      UI.setText("home-message", "No se detectó User-Agent de PS4. Estás viendo la interfaz en un navegador normal (modo desarrollo / pruebas).",);
+      UI.setText("home-message", "No se detectó User-Agent de PS4. Estás viendo la interfaz en un navegador normal (modo desarrollo / pruebas).");
     }
 
     // Módulos
