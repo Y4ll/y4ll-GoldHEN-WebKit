@@ -63,11 +63,12 @@
     UI.registerSectionRenderer("tools", function () { ToolsModule.render(info); });
     UI.registerSectionRenderer("compatibility", function () { CompatibilityModule.render(info); });
 
-    // Restaurar la última sección visitada (si el navegador soporta localStorage)
+    // Sección inicial: al entrar directamente se activa GoldHEN (no Inicio).
+    // Si el usuario ya había navegado antes y el navegador soporta
+    // localStorage, se respeta la última sección visitada.
     var lastSection = Storage.available ? Storage.get("gh_last_section") : null;
-    if (lastSection && lastSection !== "home" && document.getElementById("section-" + lastSection)) {
-      UI.showSection(lastSection);
-    }
+    var initialSection = (lastSection && document.getElementById("section-" + lastSection)) ? lastSection : "goldhen";
+    UI.showSection(initialSection);
 
     safeLog("[GoldHEN Universal v0.2] Inicializado", info);
   }
