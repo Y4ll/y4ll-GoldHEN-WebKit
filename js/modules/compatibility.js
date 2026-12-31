@@ -5,34 +5,34 @@
 var CompatibilityModule = (function () {
   "use strict";
 
-  // Tabla orientativa (se actualizará con datos reales de pruebas)
   var table = [
-    { fw: "9.00 - 11.02", note: "Cadenas WebKit maduras + GoldHEN estable" },
-    { fw: "11.50 - 13.00", note: "Soporte bueno con hosts actualizados" },
-    { fw: "13.02 - 13.52", note: "Cadenas Slopkit / Afterglow disponibles" },
-    { fw: "14.00 - 14.02", note: "Soporte reciente, estabilidad variable" },
-    { fw: "14.04 - 14.05", note: "Cadenas nuevas (2026), en mejora continua" }
+    { range: "9.00 – 11.02", status: "Maduro", note: "Cadenas WebKit estables + GoldHEN consolidado" },
+    { range: "11.50 – 13.00", status: "Bueno", note: "Hosts actualizados disponibles" },
+    { range: "13.02 – 13.52", status: "Bueno", note: "Slopkit / Afterglow y variantes" },
+    { range: "14.00 – 14.02", status: "Reciente", note: "Soporte añadido en 2026, estabilidad variable" },
+    { range: "14.04 – 14.05", status: "Nuevo", note: "Cadenas nuevas (dic 2026), en mejora continua" }
   ];
 
   function render(info) {
     var html = "";
     var i;
 
-    html += '<div class="info-row"><span class="label">Tu firmware</span>';
+    html += '<div class="info-row">';
+    html += '<span class="label">Tu firmware</span>';
     html += '<span class="value ' + (info.firmware ? "ok" : "error") + '">';
     html += (info.firmware || "No detectado") + '</span></div>';
 
-    html += '<div style="margin-top:16px;"></div>';
+    html += '<div style="height:12px;"></div>';
 
     for (i = 0; i < table.length; i++) {
       html += '<div class="info-row">';
-      html += '<span class="label">' + table[i].fw + '</span>';
-      html += '<span class="value">' + table[i].note + '</span>';
+      html += '<span class="label">' + table[i].range + '</span>';
+      html += '<span class="value">' + table[i].status + ' — ' + table[i].note + '</span>';
       html += '</div>';
     }
 
-    html += '<div class="info-box" style="margin-top:20px;">';
-    html += 'Esta tabla es orientativa. La compatibilidad real depende del host de exploit utilizado y de la versión de GoldHEN cargada.';
+    html += '<div class="info-box" style="margin-top:18px;">';
+    html += 'Esta tabla es orientativa. La compatibilidad real depende del <strong>host de exploit</strong> utilizado y de la versión de GoldHEN cargada. Este proyecto no ejecuta exploits.';
     html += '</div>';
 
     UI.setHTML("compat-info", html);

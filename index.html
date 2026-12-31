@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header id="header">
     <div class="logo">
       <span class="logo-icon">&#9670;</span>
@@ -17,17 +16,15 @@
     <div id="fw-badge" class="fw-badge">Detectando...</div>
   </header>
 
-  <!-- Navigation -->
   <nav id="nav">
-    <button class="nav-btn active" data-section="home">Inicio</button>
-    <button class="nav-btn" data-section="system">Sistema</button>
-    <button class="nav-btn" data-section="goldhen">GoldHEN</button>
-    <button class="nav-btn" data-section="tools">Herramientas</button>
-    <button class="nav-btn" data-section="compatibility">Compatibilidad</button>
-    <button class="nav-btn" data-section="docs">Documentación</button>
+    <button class="nav-btn active" data-section="home" tabindex="0">Inicio</button>
+    <button class="nav-btn" data-section="system" tabindex="0">Sistema</button>
+    <button class="nav-btn" data-section="goldhen" tabindex="0">GoldHEN</button>
+    <button class="nav-btn" data-section="tools" tabindex="0">Herramientas</button>
+    <button class="nav-btn" data-section="compatibility" tabindex="0">Compatibilidad</button>
+    <button class="nav-btn" data-section="docs" tabindex="0">Docs</button>
   </nav>
 
-  <!-- Main Content -->
   <main id="content">
 
     <!-- HOME -->
@@ -54,6 +51,12 @@
         <div class="info-box" id="home-message">
           Detectando capacidades del sistema...
         </div>
+
+        <div class="quick-actions">
+          <button class="action-btn" data-section="system">Ver Sistema</button>
+          <button class="action-btn" data-section="compatibility">Ver Compatibilidad</button>
+          <button class="action-btn" data-section="tools">Herramientas</button>
+        </div>
       </div>
     </section>
 
@@ -71,18 +74,9 @@
     <section id="section-goldhen" class="section">
       <div class="card">
         <h2>GoldHEN</h2>
-        <div id="goldhen-info" class="info-list">
-          <div class="info-row">
-            <span class="label">Estado</span>
-            <span class="value warning">No se puede detectar automáticamente desde el navegador</span>
-          </div>
-          <div class="info-row">
-            <span class="label">Nota</span>
-            <span class="value">GoldHEN debe cargarse previamente mediante un host de exploit compatible.</span>
-          </div>
-        </div>
+        <div id="goldhen-info" class="info-list"></div>
         <div class="info-box">
-          Este WebKit no es un host de exploit. Funciona como interfaz una vez que GoldHEN está activo.
+          Este WebKit <strong>no es un host de exploit</strong>. Funciona como interfaz y entorno de herramientas una vez que GoldHEN está activo en la consola.
         </div>
       </div>
     </section>
@@ -91,12 +85,8 @@
     <section id="section-tools" class="section">
       <div class="card">
         <h2>Herramientas WebKit</h2>
-        <div id="tools-list" class="module-list">
-          <div class="module-item disabled">
-            <div class="module-name">Módulos en desarrollo</div>
-            <div class="module-desc">La arquitectura modular está lista. Las herramientas se añadirán en fases posteriores.</div>
-          </div>
-        </div>
+        <p class="subtitle" style="margin-bottom:16px;">Módulos disponibles según el firmware detectado</p>
+        <div id="tools-list" class="module-list"></div>
       </div>
     </section>
 
@@ -104,9 +94,7 @@
     <section id="section-compatibility" class="section">
       <div class="card">
         <h2>Compatibilidad de Firmware</h2>
-        <div id="compat-info" class="info-list">
-          <div class="info-row"><span>Cargando tabla de compatibilidad...</span></div>
-        </div>
+        <div id="compat-info" class="info-list"></div>
       </div>
     </section>
 
@@ -116,7 +104,7 @@
         <h2>Documentación</h2>
         <div class="docs-content">
           <h3>Acerca del proyecto</h3>
-          <p>GoldHEN Universal WebKit es un entorno ligero y modular diseñado específicamente para el navegador WebKit de PlayStation 4.</p>
+          <p>GoldHEN Universal WebKit es un entorno ligero y modular diseñado específicamente para el navegador WebKit de PlayStation 4. Prioriza compatibilidad, estabilidad y rendimiento.</p>
 
           <h3>Principios de diseño</h3>
           <ul>
@@ -125,25 +113,29 @@
             <li>Detección automática de firmware y capacidades</li>
             <li>Arquitectura modular para añadir herramientas fácilmente</li>
             <li>Interfaz inspirada en el diseño original de PS4</li>
+            <li>Navegación pensada para DualShock 4</li>
           </ul>
 
-          <h3>Limitaciones conocidas</h3>
+          <h3>Limitaciones conocidas del navegador PS4</h3>
           <ul>
-            <li>El navegador de PS4 no tiene JIT desde firmwares tempranos</li>
+            <li>Sin JIT desde firmwares tempranos</li>
             <li>Memoria disponible muy limitada</li>
             <li>WebGL no soportado</li>
-            <li>Algunas características modernas de CSS/JS no están disponibles</li>
+            <li>Soporte parcial de CSS y JavaScript moderno</li>
+            <li>AppCache con comportamiento irregular según firmware</li>
           </ul>
+
+          <h3>Cómo añadir un módulo</h3>
+          <p>Cada módulo debe declarar nombre, descripción, rango de firmware compatible, si requiere GoldHEN y su estado. El sistema filtrará automáticamente los módulos según el firmware detectado.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
   <footer id="footer">
     <span>Y4ll · GoldHEN Universal WebKit</span>
-    <span id="version">v0.1.0</span>
+    <span id="version">v0.2.0</span>
   </footer>
 
   <script src="js/core/detector.js"></script>
