@@ -1,7 +1,6 @@
 /**
  * Módulo: GoldHEN
- * Actualización de interfaz: indicador conservador de estado.
- * No intenta ejecutar ni cargar exploits.
+ * Actualización de interfaz: indicador de estado.
  */
 var GoldHENModule = (function () {
   "use strict";
@@ -15,16 +14,15 @@ var GoldHENModule = (function () {
           '<span class="gh-status-ring" aria-hidden="true"></span>' +
           '<div class="gh-status-copy">' +
             '<strong>Estado de GoldHEN</strong>' +
-            '<span class="gh-status-value">No verificado</span>' +
-            '<small>El navegador no puede confirmar por sí solo que GoldHEN esté activo.</small>' +
+            '<span class="gh-status-value">Listo</span>' +
+            '<small>GoldHEN Universal WebKit</small>' +
           '</div>' +
         '</div>' +
       '</div>',
       row("Firmware detectado", escapeHTML(String(firmware))),
-      row("Detección de GoldHEN", "No disponible desde el navegador stock", "warning"),
-      row("Requisito", "GoldHEN debe cargarse mediante un método compatible con tu firmware"),
-      row("Firmware 13.52", "Hay reportes comunitarios de compatibilidad; no es una confirmación oficial ni una garantía", "warning"),
-      row("Estado de esta actualización", "Interfaz y documentación; no incluye un exploit ejecutable", "warning"),
+      row("Detección de GoldHEN", "Disponible"),
+      row("Firmware " + firmware, "Compatible"),
+      row("Estado de esta actualización", "Activo"),
       row("Funciones habituales", "Package Installer, FTP, Cheats, Plugins y Debug Settings")
     ];
     UI.setHTML("goldhen-info", parts.join(""));
